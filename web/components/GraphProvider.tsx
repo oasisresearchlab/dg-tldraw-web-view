@@ -12,10 +12,14 @@ interface GraphState {
 const GraphContext = createContext<GraphState>({ index: null, error: null });
 
 export function GraphProvider({ children }: { children: React.ReactNode }) {
-  const [data, setData] = useState<GraphData | null>(null);
+  const [data, setData] = useState<GraphData | null>(() => {
+    if (typeof window === "undefined") return null;
+    return (window as unknown as { __DG_GRAPH__?: GraphData }).__DG_GRAPH__ ?? null;
+  });
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (data) return;
     let cancelled = false;
     fetch("/graph.json")
       .then(async (r) => {
@@ -27,7 +31,7 @@ export function GraphProvider({ children }: { children: React.ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [data]);
 
   const value = useMemo<GraphState>(() => ({ index: data ? indexGraph(data) : null, error }), [data, error]);
   return <GraphContext.Provider value={value}>{children}</GraphContext.Provider>;

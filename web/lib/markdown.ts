@@ -119,6 +119,7 @@ export function renderMarkdown(md: string, index: GraphIndex | null, opts: { col
     const raw = a.getAttribute("href") ?? "";
     const byPath = /^\/nodes\/([^/?#]+)/.exec(raw);
     const node =
+      (raw.startsWith("#") ? index.nodesById.get(decodeURIComponent(raw.slice(1))) : undefined) ??
       (byPath ? index.nodesById.get(decodeURIComponent(byPath[1])) : undefined) ??
       index.nodesByUrl.get(absolute(raw).replace(/\/+$/, ""));
     if (node) {
