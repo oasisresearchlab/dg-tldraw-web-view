@@ -83,3 +83,48 @@ details.dg-fold > summary:hover { color: var(--dg-ink); }
 /* Node links and card links are not underlined until hovered or focused (JP, 2026-12-07). */
 .dg-hover-underline { text-decoration: none; text-underline-offset: 2px; }
 .dg-hover-underline:not(:disabled):hover, .dg-hover-underline:not(:disabled):focus-visible { text-decoration: underline; }
+
+.dg-dim {
+  opacity: 0.17 !important;
+}
+
+.tl-shape.dg-dim-frame {
+  opacity: 0.34 !important;
+}
+
+.tl-shape.dg-dim-arrow {
+  opacity: 0.06 !important;
+}
+
+.tl-shape.dg-arrow-secondary {
+  opacity: 0.42 !important;
+}
+
+.tl-shape.dg-focus-node {
+  opacity: 1 !important;
+  z-index: 99990 !important;
+}
+
+.tl-shape.dg-neighbor-node {
+  opacity: 1 !important;
+}
+
+.tl-shape.dg-focus-arrow {
+  opacity: 1 !important;
+  z-index: 100000 !important;
+}
+
+/* EpiFlow territory frames & distinct dashed Shared Bridge / Infra Rail regions */
+.tl-shape[data-dg-frame-kind] .tl-frame__body {
+  rx: 14px;
+  ry: 14px;
+}
+
+.tl-shape[data-dg-frame-kind="bridge"] .tl-frame__body {
+  stroke-dasharray: 8 5;
+}
+
+.tl-shape[data-dg-frame-kind="infra-rail"] .tl-frame__body {
+  stroke-dasharray: 6 4;
+}
+

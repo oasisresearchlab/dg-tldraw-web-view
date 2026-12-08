@@ -4,8 +4,14 @@
   "version": "0.1.0",
   "description": "Standalone tldraw web view for discourse graphs: import nodes as JSON-LD, lay them out on a real-time collaborative canvas, open them in a sidebar.",
   "license": "MIT",
-  "engines": { "node": ">=22 <23" },
-  "workspaces": ["shared", "web", "sync-worker"],
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "workspaces": [
+    "shared",
+    "web",
+    "sync-worker"
+  ],
   "scripts": {
     "dev": "npm run dev -w web",
     "build": "npm run build -w web",
@@ -14,6 +20,7 @@
     "worker:dev": "npm run dev -w sync-worker",
     "worker:deploy": "npm run deploy -w sync-worker",
     "export:lives": "node tools/export-lives.mjs",
+    "export:mira": "node tools/mira-to-dg-jsonld.mjs",
     "export:quality": "node tools/export-quality.mjs",
     "import": "node tools/import-jsonld.mjs"
   }

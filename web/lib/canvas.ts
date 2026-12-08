@@ -105,7 +105,7 @@ export function addNodeShapeNextTo(editor: Editor, index: GraphIndex, node: Grap
   const column = bounds.maxX + 60;
   const below = [...existing.values()]
     .flat()
-    .filter((s) => Math.abs(s.x - column) < 1)
+    .filter((s) => Math.abs((editor.getShapePageBounds(s.id)?.minX ?? s.x) - column) < 1)
     .reduce((y, s) => Math.max(y, (editor.getShapePageBounds(s.id)?.maxY ?? y) + 24), bounds.minY);
   return addNodeShape(editor, index, node, { near: { x: column, y: below } });
 }
