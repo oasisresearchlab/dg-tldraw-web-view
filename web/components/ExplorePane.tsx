@@ -97,7 +97,7 @@ export const ExplorePane = forwardRef<HTMLInputElement, {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="space-y-2 border-b border-[var(--dg-line)] px-4 pb-3 pt-3">
-        <div className="flex items-center gap-1 rounded-lg border border-[var(--dg-line)] bg-white px-2 focus-within:border-[var(--dg-accent)]">
+        <div className="flex items-center gap-1 rounded-lg border border-[var(--dg-line)] bg-[var(--dg-card)] px-2 focus-within:border-[var(--dg-accent)]">
           <span className="text-[var(--dg-muted)]" aria-hidden>
             ⌕
           </span>
@@ -141,7 +141,7 @@ export const ExplorePane = forwardRef<HTMLInputElement, {
             onToggle={(k) => setTasks(tasks.includes(k) ? tasks.filter((x) => x !== k) : [...tasks, k])}
             onClear={() => setTasks([])}
           />
-          <div className="flex items-center overflow-hidden rounded-full border border-[var(--dg-line)] bg-white text-xs font-semibold" role="group" aria-label="On or off canvas">
+          <div className="flex items-center overflow-hidden rounded-full border border-[var(--dg-line)] bg-[var(--dg-card)] text-xs font-semibold" role="group" aria-label="On or off canvas">
             <span className="px-3 py-1 text-[var(--dg-muted)]">Canvas</span>
             {(["on", "off"] as const).map((v) => (
               <button
@@ -151,7 +151,7 @@ export const ExplorePane = forwardRef<HTMLInputElement, {
                 title={v === "on" ? "Only nodes already on the canvas" : "Only nodes not on the canvas yet"}
                 onClick={() => setOnOff(onOff.includes(v) ? [] : [v])}
                 className={`border-l border-[var(--dg-line)] px-2.5 py-1 ${
-                  onOff.includes(v) ? "bg-[var(--dg-ink)] text-white" : "text-[var(--dg-muted)] hover:bg-[var(--dg-bg)]"
+                  onOff.includes(v) ? "bg-[var(--dg-ink)] text-[var(--dg-bg)]" : "text-[var(--dg-muted)] hover:bg-[var(--dg-bg)]"
                 }`}
               >
                 {v === "on" ? "On" : "Off"}
@@ -200,7 +200,7 @@ export const ExplorePane = forwardRef<HTMLInputElement, {
                 drag.onPointerDown(e, n, t?.color ?? "#374151");
               }}
               className={`flex cursor-grab items-start gap-2 rounded-md border px-2 py-1.5 active:cursor-grabbing ${
-                selected.has(n.id) ? "border-[var(--dg-accent)] bg-[var(--dg-bg)]" : "border-[var(--dg-line)] bg-white hover:border-[#cfcabd]"
+                selected.has(n.id) ? "border-[var(--dg-accent)] bg-[var(--dg-bg)]" : "border-[var(--dg-line)] bg-[var(--dg-card)] hover:border-[var(--dg-line-strong)]"
               }`}
               title="Drag onto the canvas, click to read, shift-click to select several"
             >
@@ -233,8 +233,8 @@ export const ExplorePane = forwardRef<HTMLInputElement, {
         })}
       </ul>
       {picked.length > 0 && (
-        <div className="flex items-center gap-2 border-t border-[var(--dg-line)] bg-white px-4 py-2 text-xs">
-          <button type="button" onClick={addPicked} className="rounded-full bg-[var(--dg-ink)] px-3 py-1 font-semibold text-white">
+        <div className="flex items-center gap-2 border-t border-[var(--dg-line)] bg-[var(--dg-card)] px-4 py-2 text-xs">
+          <button type="button" onClick={addPicked} className="rounded-full bg-[var(--dg-ink)] px-3 py-1 font-semibold text-[var(--dg-bg)]">
             Add {picked.length} to canvas
           </button>
           <button type="button" onClick={() => setSelected(new Set())} className="font-semibold text-[var(--dg-accent)] hover:underline">
@@ -297,7 +297,7 @@ function FilterMenu({
         onClick={toggle}
         aria-expanded={open}
         className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
-          selected.length ? "border-[var(--dg-ink)] bg-[var(--dg-ink)] text-white" : "border-[var(--dg-line)] bg-white text-[var(--dg-muted)] hover:bg-[var(--dg-bg)]"
+          selected.length ? "border-[var(--dg-ink)] bg-[var(--dg-ink)] text-[var(--dg-bg)]" : "border-[var(--dg-line)] bg-[var(--dg-card)] text-[var(--dg-muted)] hover:bg-[var(--dg-bg)]"
         }`}
       >
         {label}
@@ -307,7 +307,7 @@ function FilterMenu({
       {open && (
         <div
           style={{ left: place.left, width: place.width }}
-          className={`absolute z-20 mt-1 max-h-80 overflow-y-auto rounded-md border border-[var(--dg-line)] bg-white p-2 shadow-md`}
+          className={`absolute z-20 mt-1 max-h-80 overflow-y-auto rounded-md border border-[var(--dg-line)] bg-[var(--dg-card)] p-2 shadow-md`}
         >
           {selected.length > 0 && (
             <button type="button" onClick={onClear} className="mb-1.5 text-xs font-semibold text-[var(--dg-accent)] hover:underline">
@@ -401,7 +401,7 @@ function DragGhost({ state }: { state: Ghost | null }) {
   if (!state) return null;
   return (
     <div
-      className="pointer-events-none fixed z-[1000] w-56 rounded-lg border-2 bg-white text-xs shadow-lg"
+      className="pointer-events-none fixed z-[1000] w-56 rounded-lg border-2 bg-[var(--dg-card)] text-xs shadow-lg"
       style={{
         left: state.x - 112,
         top: state.y - 18,

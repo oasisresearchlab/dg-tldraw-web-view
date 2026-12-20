@@ -53,7 +53,7 @@ export default function Home() {
         }}
       >
         <input
-          className="flex-1 rounded-md border border-[var(--dg-line)] bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[var(--dg-accent)]"
+          className="flex-1 rounded-md border border-[var(--dg-line)] bg-[var(--dg-card)] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[var(--dg-accent)]"
           placeholder="Canvas name, e.g. lives-overview"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -70,7 +70,7 @@ export default function Home() {
       {recent.length > 0 && (
         <section className="mt-10">
           <h2 className="text-xs font-semibold uppercase tracking-wide text-[var(--dg-muted)]">Recent</h2>
-          <ul className="mt-2 divide-y divide-[var(--dg-line)] rounded-md border border-[var(--dg-line)] bg-white">
+          <ul className="mt-2 divide-y divide-[var(--dg-line)] rounded-md border border-[var(--dg-line)] bg-[var(--dg-card)]">
             {recent.map((r) => (
               <li key={r}>
                 <Link href={`/c/${r}`} className="block px-3 py-2 text-sm hover:bg-[var(--dg-bg)]">

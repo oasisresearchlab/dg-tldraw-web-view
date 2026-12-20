@@ -4,8 +4,33 @@
   --dg-bg: #faf8f3;
   --dg-ink: #1f2a24;
   --dg-muted: #6b7280;
+  --dg-ink-2: #374151; /* secondary text on cards */
   --dg-line: #e5e1d8;
+  --dg-line-strong: #cfcabd;
+  --dg-card: #ffffff;
+  --dg-card-2: #fafaf8; /* card footers and strips */
+  --dg-code: #f1efe8;
   --dg-accent: #166534;
+  --dg-accent-wash: #16653414;
+  color-scheme: light;
+}
+
+/* Dark theme: the default (data-theme="dark" on <html> in layout.tsx). The board switches to light
+   with tldraw's own colour theme, ?theme=light, or a "lives:theme" message from the LIVES site that
+   embeds it (Canvas.tsx). The values are the LIVES site's dark ("Dim") palette. */
+:root[data-theme="dark"] {
+  --dg-bg: #15202b;
+  --dg-ink: #f7f9f9;
+  --dg-muted: #8b98a5;
+  --dg-ink-2: #c9d1d9;
+  --dg-line: #38444d;
+  --dg-line-strong: #536471;
+  --dg-card: #1e2732;
+  --dg-card-2: #192430;
+  --dg-code: #263340;
+  --dg-accent: #7fcf98; /* the light theme's green, lifted for a dark background */
+  --dg-accent-wash: #7fcf9824;
+  color-scheme: dark;
 }
 
 html,
@@ -42,8 +67,8 @@ body {
 .dg-prose a[data-node-id] { text-decoration: none; }
 .dg-prose a[data-node-id]:hover, .dg-prose a[data-node-id]:focus-visible { text-decoration: underline; text-underline-offset: 2px; }
 .dg-prose img { max-width: 100%; border: 1px solid var(--dg-line); border-radius: 6px; margin: 0.4em 0; }
-.dg-prose code { font-size: 0.85em; background: #f1efe8; padding: 0.1em 0.3em; border-radius: 4px; }
-.dg-prose pre { background: #f1efe8; padding: 0.7em; border-radius: 6px; overflow: auto; }
+.dg-prose code { font-size: 0.85em; background: var(--dg-code); padding: 0.1em 0.3em; border-radius: 4px; }
+.dg-prose pre { background: var(--dg-code); padding: 0.7em; border-radius: 6px; overflow: auto; }
 .dg-prose table { border-collapse: collapse; font-size: 0.85em; }
 .dg-prose th, .dg-prose td { border: 1px solid var(--dg-line); padding: 0.3em 0.5em; text-align: left; }
 

@@ -80,7 +80,7 @@ export function NodePane({
         <button
           type="button"
           onClick={() => editor && showNodeOnCanvas(editor, index, node, null)}
-          className="rounded-md border border-[var(--dg-line)] bg-white px-2.5 py-1 text-xs font-medium hover:bg-[var(--dg-bg)]"
+          className="rounded-md border border-[var(--dg-line)] bg-[var(--dg-card)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--dg-bg)]"
           title={placed.get(node.id) ? "Jump to its card" : "Place it on the canvas"}
         >
           Show on canvas
@@ -89,7 +89,7 @@ export function NodePane({
           <button
             type="button"
             onClick={() => editor && addNextTo(node)}
-            className="rounded-md border border-[var(--dg-line)] bg-white px-2.5 py-1 text-xs font-medium hover:bg-[var(--dg-bg)]"
+            className="rounded-md border border-[var(--dg-line)] bg-[var(--dg-card)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--dg-bg)]"
           >
             Add another copy
           </button>
@@ -99,7 +99,7 @@ export function NodePane({
             href={node.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-md border border-[var(--dg-line)] bg-white px-2.5 py-1 text-xs font-medium hover:bg-[var(--dg-bg)]"
+            className="rounded-md border border-[var(--dg-line)] bg-[var(--dg-card)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--dg-bg)]"
           >
             Open source page ↗
           </a>
@@ -121,7 +121,7 @@ export function NodePane({
                 {g.nodes.map((n) => {
                   const t = index.typesById.get(n.type);
                   return (
-                    <li key={n.id} className="flex items-start gap-2 rounded-md border border-[var(--dg-line)] bg-white px-2 py-1.5">
+                    <li key={n.id} className="flex items-start gap-2 rounded-md border border-[var(--dg-line)] bg-[var(--dg-card)] px-2 py-1.5">
                       <TypePill label={t?.prefix ?? n.type} color={t?.color ?? "#374151"} small />
                       <div className="min-w-0 flex-1">
                         <button
@@ -177,7 +177,7 @@ function Meta({ node }: { node: GraphNode }) {
       {node.tags.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-1">
           {node.tags.map((t) => (
-            <span key={t} className="rounded bg-white px-1.5 py-0.5 text-[11px]">{t}</span>
+            <span key={t} className="rounded bg-[var(--dg-card)] px-1.5 py-0.5 text-[11px]">{t}</span>
           ))}
         </div>
       )}

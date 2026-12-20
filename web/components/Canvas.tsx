@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Tldraw, defaultBindingUtils, defaultShapeUtils, type Editor as TldrawEditor, type TLStoreWithStatus } from "tldraw";
+import { Tldraw, useValue, defaultBindingUtils, defaultShapeUtils, type Editor as TldrawEditor, type TLStoreWithStatus } from "tldraw";
 import { useSync } from "@tldraw/sync";
 import "tldraw/tldraw.css";
 import { DiscourseNodeShapeUtil } from "./DiscourseNodeShapeUtil";
@@ -63,7 +63,49 @@ function LocalCanvas({ roomId, onMount }: { roomId: string } & MountProps) {
   return <Editor persistenceKey={`dg-canvas-${roomId}`} onMount={onMount} />;
 }
 
+type Theme = "light" | "dark";
+
+/**
+ * Sites allowed to set the board's theme by message: the LIVES site, its Vercel previews, and a local
+ * dev server. The message only switches light or dark, and anything else is ignored.
+ */
+const THEME_ORIGIN = /^https:\/\/living-evidence-synthesis(?:-[a-z0-9-]+)?\.vercel\.app$|^http:\/\/localhost(?::\d+)?$/;
+
+/** Dark unless the page is opened with `?theme=light`. */
+function initialTheme(): Theme {
+  if (typeof window === "undefined") return "dark";
+  return new URLSearchParams(window.location.search).get("theme") === "light" ? "light" : "dark";
+}
+
+/**
+ * The board opens dark. A site that embeds it can set the theme with `?theme=light|dark` on load and a
+ * `{ type: "lives:theme", theme }` message whenever its reader switches, so the board follows that
+ * site's own light/dark toggle. Opened on its own, tldraw's menu (Preferences, Color theme) switches
+ * it. Either way the panel and card colours follow tldraw's scheme through `data-theme` on <html>,
+ * which switches the variables in globals.css.
+ */
+function useBoardTheme(editor: TldrawEditor | null) {
+  useEffect(() => {
+    if (!editor) return;
+    const onMessage = (e: MessageEvent) => {
+      if (!THEME_ORIGIN.test(e.origin)) return;
+      const d = e.data as { type?: unknown; theme?: unknown } | null;
+      if (d && d.type === "lives:theme" && (d.theme === "dark" || d.theme === "light")) {
+        editor.user.updateUserPreferences({ colorScheme: d.theme });
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [editor]);
+  const isDark = useValue("board is dark", () => (editor ? editor.user.getIsDarkMode() : initialTheme() === "dark"), [editor]);
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+  }, [isDark]);
+}
+
 function Editor({ onMount, ...props }: { store?: TLStoreWithStatus; persistenceKey?: string } & MountProps) {
+  const [editor, setEditor] = useState<TldrawEditor | null>(null);
+  useBoardTheme(editor);
   return (
     <Tldraw
       {...props}
@@ -71,7 +113,8 @@ function Editor({ onMount, ...props }: { store?: TLStoreWithStatus; persistenceK
       shapeUtils={customShapeUtils}
       options={{ maxPages: 1 }}
       onMount={(editor) => {
-        editor.user.updateUserPreferences({ colorScheme: "light" });
+        editor.user.updateUserPreferences({ colorScheme: initialTheme() });
+        setEditor(editor);
         onMount(editor);
       }}
     />

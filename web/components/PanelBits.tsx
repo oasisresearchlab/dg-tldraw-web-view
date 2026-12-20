@@ -24,7 +24,7 @@ export function PlacedBadge({ count, onJump }: { count: number; onJump: () => vo
         onJump();
       }}
       onPointerDown={(e) => e.stopPropagation()}
-      className="shrink-0 whitespace-nowrap rounded px-1 text-[11px] font-medium text-[var(--dg-accent)] hover:bg-[#16653414] hover:underline"
+      className="shrink-0 whitespace-nowrap rounded px-1 text-[11px] font-medium text-[var(--dg-accent)] hover:bg-[var(--dg-accent-wash)] hover:underline"
       title={count > 1 ? `On the canvas ${count} times: click to jump, again for the next copy` : "On the canvas: click to jump to it"}
     >
       ● on canvas{count > 1 ? ` ×${count}` : ""}

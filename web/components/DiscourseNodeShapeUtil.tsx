@@ -69,8 +69,8 @@ const KIND_ORDER: Record<GroundingImage["kind"], number> = { table: 0, figure: 0
 const KIND_LABEL: Record<GroundingImage["kind"], string> = { table: "Table", figure: "Figure", other: "Image", quote: "Quote" };
 
 const btnStyle = (color: string): React.CSSProperties => ({
-  border: `1px solid ${color}66`,
-  background: "#fff",
+  border: `1px solid color-mix(in srgb, ${color} 40%, transparent)`,
+  background: "var(--dg-card)",
   color,
   borderRadius: 4,
   fontSize: 11,
@@ -165,12 +165,12 @@ function DiscourseNodeCard({ shape }: { shape: DiscourseNodeShape }) {
         width: w,
         height: h,
         pointerEvents: "all",
-        background: "#fff",
+        background: "var(--dg-card)",
         border: `2px solid ${color}`,
-        boxShadow: isOpen ? `0 0 0 3px ${color}33` : "0 1px 2px rgba(0,0,0,0.06)",
+        boxShadow: isOpen ? `0 0 0 3px ${color}33` : "0 1px 2px rgba(0,0,0,0.12)",
         borderRadius: 10,
         overflow: "hidden",
-        color: "#1f2a24",
+        color: "var(--dg-ink)",
         fontFamily: "ui-sans-serif, system-ui, sans-serif",
       }}
     >
@@ -245,7 +245,7 @@ function DiscourseNodeCard({ shape }: { shape: DiscourseNodeShape }) {
         {/* With only the figure open the card is auto-height, so the full text already shows. */}
         {!compact && ((overflowing && !autoHeight) || expanded) && (
           <div style={{ display: "flex", justifyContent: "flex-end", padding: "0 10px 6px", flexShrink: 0 }}>
-            <button type="button" className="dg-hover-underline" {...stop} onClick={toggleExpanded} style={{ ...btnStyle("#6b7280"), border: "none", padding: 0 }}>
+            <button type="button" className="dg-hover-underline" {...stop} onClick={toggleExpanded} style={{ ...btnStyle("var(--dg-muted)"), border: "none", padding: 0 }}>
               {expanded ? "Hide" : "Show more"}
             </button>
           </div>
@@ -313,7 +313,7 @@ function DiscourseNodeCard({ shape }: { shape: DiscourseNodeShape }) {
         {quality && showQuality && <QualityGrid quality={quality} />}
 
         {figure && (
-          <div style={{ borderTop: "1px solid #e5e1d8", background: "#fafaf8", padding: 6, flexShrink: 0 }}>
+          <div style={{ borderTop: "1px solid var(--dg-line)", background: "var(--dg-card-2)", padding: 6, flexShrink: 0 }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- remote image from the source site, sized by the card */}
             <img
               src={figure.url}
@@ -322,16 +322,16 @@ function DiscourseNodeCard({ shape }: { shape: DiscourseNodeShape }) {
               {...stop}
               onClick={() => setZoomed(figure)}
               title="Click to enlarge"
-              style={{ display: "block", width: "100%", border: "1px solid #e5e1d8", borderRadius: 4, background: "#fff", cursor: "zoom-in" }}
+              style={{ display: "block", width: "100%", border: "1px solid var(--dg-line)", borderRadius: 4, background: "var(--dg-card)", cursor: "zoom-in" }}
             />
-            <div style={{ display: "flex", gap: 8, alignItems: "baseline", marginTop: 4, fontSize: 11, color: "#6b7280" }}>
+            <div style={{ display: "flex", gap: 8, alignItems: "baseline", marginTop: 4, fontSize: 11, color: "var(--dg-muted)" }}>
               <span style={{ flex: 1 }}>{figure.label.replace(/^./, (c) => c.toUpperCase())} · click to enlarge</span>
               {figures.length > 1 && (
                 <button
                   type="button"
                   {...stop}
                   onClick={() => update({ figureIndex: (figureIndex + 1) % figures.length })}
-                  style={{ ...btnStyle("#6b7280") }}
+                  style={{ ...btnStyle("var(--dg-muted)") }}
                 >
                   Next ({(figureIndex % figures.length) + 1}/{figures.length})
                 </button>
@@ -363,7 +363,7 @@ function QualityStrip({
   onToggle: () => void;
   stop: Record<string, (e: React.PointerEvent | React.MouseEvent) => void>;
 }) {
-  const ink = "#4b5563";
+  const ink = "var(--dg-ink-2)";
   const item = (r: QualityRow, label: React.ReactNode) => (
     <span title={tip(r)} style={{ display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "nowrap" }}>
       {label}
@@ -378,8 +378,8 @@ function QualityStrip({
         gap: 10,
         flexShrink: 0,
         padding: "4px 10px",
-        borderTop: "1px solid #e5e1d8",
-        background: "#fafaf8",
+        borderTop: "1px solid var(--dg-line)",
+        background: "var(--dg-card-2)",
         color: ink,
         fontSize: 11,
       }}
@@ -398,10 +398,10 @@ function QualityStrip({
 /** Validity / Design / Analyses signals as dots. Hover for the value; the Node tab has the detail. */
 function QualityGrid({ quality }: { quality: Quality }) {
   return (
-    <div style={{ borderTop: "1px solid #e5e1d8", background: "#fafaf8", padding: "4px 10px 8px", fontSize: 11, color: "#374151", flexShrink: 0 }}>
+    <div style={{ borderTop: "1px solid var(--dg-line)", background: "var(--dg-card-2)", padding: "4px 10px 8px", fontSize: 11, color: "var(--dg-ink-2)", flexShrink: 0 }}>
       {quality.rigor.map((g) => (
         <div key={g.subgroup} style={{ display: "flex", gap: 8, alignItems: "baseline", marginTop: 4 }}>
-          <span style={{ width: 56, flexShrink: 0, color: "#6b7280", fontWeight: 600 }}>{g.subgroup}</span>
+          <span style={{ width: 56, flexShrink: 0, color: "var(--dg-muted)", fontWeight: 600 }}>{g.subgroup}</span>
           <span style={{ display: "flex", flexWrap: "wrap", gap: "2px 10px" }}>
             {g.rows.map((r) => (
               <span key={r.key} title={tip(r)} style={{ display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "nowrap" }}>

@@ -26,13 +26,13 @@ export function Lightbox({ image, onClose }: { image: LightboxImage; onClose: ()
     >
       <figure
         onClick={(e) => e.stopPropagation()}
-        style={{ margin: 0, maxWidth: "min(1200px, 100%)", maxHeight: "100%", overflow: "auto", background: "#fff", borderRadius: 10, padding: 12, boxShadow: "0 10px 30px rgba(0,0,0,0.3)" }}
+        style={{ margin: 0, maxWidth: "min(1200px, 100%)", maxHeight: "100%", overflow: "auto", background: "var(--dg-card)", borderRadius: 10, padding: 12, boxShadow: "0 10px 30px rgba(0,0,0,0.3)" }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- remote image from the source site */}
         <img src={image.url} alt={image.caption ?? image.label} style={{ display: "block", maxWidth: "100%", height: "auto" }} />
-        <figcaption style={{ marginTop: 8, fontSize: 13, color: "#4b5563", display: "flex", gap: 12, alignItems: "baseline" }}>
+        <figcaption style={{ marginTop: 8, fontSize: 13, color: "var(--dg-muted)", display: "flex", gap: 12, alignItems: "baseline" }}>
           <span style={{ flex: 1 }}>{image.caption ?? image.label}</span>
-          <button type="button" onClick={onClose} style={{ border: "1px solid #e5e1d8", background: "#fff", borderRadius: 6, padding: "2px 8px", cursor: "pointer" }}>
+          <button type="button" onClick={onClose} style={{ border: "1px solid var(--dg-line)", background: "var(--dg-card)", borderRadius: 6, padding: "2px 8px", cursor: "pointer" }}>
             Close
           </button>
         </figcaption>

@@ -42,7 +42,7 @@ export function QualityPanel({ node, liveUrl }: { node: GraphNode; liveUrl?: str
 
   return (
     <details
-      className="dg-fold mt-4 rounded-md border border-[var(--dg-line)] bg-white px-3 py-2 text-xs"
+      className="dg-fold mt-4 rounded-md border border-[var(--dg-line)] bg-[var(--dg-card)] px-3 py-2 text-xs"
       onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}
     >
       <summary className="text-xs font-semibold">Quality signals</summary>
@@ -136,7 +136,7 @@ function SignalBody({
       </div>
 
       {detail.ratings.map((r, i) => (
-        <div key={i} className="rounded border border-[var(--dg-line)] bg-white p-2">
+        <div key={i} className="rounded border border-[var(--dg-line)] bg-[var(--dg-card)] p-2">
           <div className="flex items-center gap-1.5 font-medium">
             {r.rater}
             <span className="inline-flex items-center gap-1 font-normal text-[var(--dg-muted)]">
@@ -231,7 +231,7 @@ function TripodDetail({ paper, imageUrl, onZoom }: { paper: PaperQuality; imageU
                 <button
                   type="button"
                   onClick={() => setItem(item === id ? null : id)}
-                  className="flex w-full items-center justify-between gap-2 py-0.5 text-left hover:bg-white"
+                  className="flex w-full items-center justify-between gap-2 py-0.5 text-left hover:bg-[var(--dg-card)]"
                 >
                   <span>
                     <span className="mr-1 inline-block w-2 text-[var(--dg-muted)]">{item === id ? "▾" : "▸"}</span>
